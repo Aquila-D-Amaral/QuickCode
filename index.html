@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickCode</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Barra de título própria: a janela roda sem decoração do sistema. -->
+      <header id="titlebar" data-tauri-drag-region>
+        <div id="tb-actions">
+          <button
+            id="btn-settings"
+            class="tb-btn tb-logo"
+            type="button"
+            aria-label="Configurações"
+            aria-haspopup="dialog"
+          ></button>
+          <button id="btn-new" class="tb-btn" type="button" aria-label="Novo arquivo"></button>
+          <button id="btn-open-file" class="tb-btn" type="button" aria-label="Abrir arquivo"></button>
+          <button id="btn-open-folder" class="tb-btn" type="button" aria-label="Abrir pasta"></button>
+          <button id="btn-find" class="tb-btn" type="button" aria-label="Buscar arquivo"></button>
+          <button id="btn-theme" class="tb-btn" type="button" aria-label="Alternar tema"></button>
+        </div>
+
+        <div id="tb-drag" data-tauri-drag-region></div>
+
+        <div id="tb-window">
+          <button id="win-min" class="win-btn" type="button" aria-label="Minimizar"></button>
+          <button id="win-max" class="win-btn" type="button" aria-label="Maximizar"></button>
+          <button id="win-close" class="win-btn close" type="button" aria-label="Fechar"></button>
+        </div>
+      </header>
+
+      <div id="workbench">
+        <aside id="sidebar">
+          <div id="tree"></div>
+        </aside>
+        <div id="splitter" role="separator" aria-orientation="vertical" tabindex="-1"></div>
+
+        <main id="main">
+          <div id="tabs" class="hidden" role="tablist"></div>
+          <div id="editor-host"></div>
+
+          <div id="empty-state">
+            <div id="empty-logo"></div>
+            <div id="empty-actions">
+              <kbd>Ctrl</kbd><kbd>O</kbd>
+              <span class="empty-sep">/</span>
+              <button id="empty-new" class="empty-icon-btn" type="button" aria-label="Novo arquivo"></button>
+            </div>
+            <div id="empty-drop"></div>
+          </div>
+
+          <div id="panel-splitter" class="hidden" role="separator" aria-orientation="horizontal" tabindex="-1"></div>
+          <section id="panel" class="hidden">
+            <div id="panel-tabs">
+              <button class="panel-tab" type="button" data-tab="terminal"></button>
+              <button class="panel-tab" type="button" data-tab="output"></button>
+              <span class="panel-spacer"></span>
+              <button id="panel-run" class="panel-action" type="button"></button>
+              <button id="panel-stop" class="panel-action hidden" type="button"></button>
+              <button id="panel-clear" class="panel-action" type="button"></button>
+              <button id="panel-close" class="panel-action" type="button"></button>
+            </div>
+            <div id="panel-body">
+              <div id="terminal-host"></div>
+              <div id="output-host" class="hidden"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Ocupa a largura inteira da janela, abaixo da lista lateral. -->
+      <footer id="statusbar">
+        <span id="st-path" class="st-left"></span>
+        <span class="st-spacer"></span>
+        <button id="st-cursor" class="st-item" type="button"></button>
+        <button id="st-indent" class="st-item" type="button"></button>
+        <button id="st-eol" class="st-item" type="button"></button>
+        <button id="st-lang" class="st-item" type="button"></button>
+        <button id="st-live" class="st-item st-icon" type="button" aria-label="Live Server"></button>
+        <button id="st-terminal" class="st-item st-icon" type="button" aria-label="Terminal"></button>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

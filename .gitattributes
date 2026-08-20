@@ -1,0 +1,13 @@
+# Texto normalizado para LF no repositório, independente do sistema de quem
+# clona. Sem isto, o Windows grava CRLF e cada máquina vê o arquivo inteiro como
+# modificado.
+* text=auto eol=lf
+
+# Binários: o git não pode tentar converter quebras de linha neles.
+*.png binary
+*.ico binary
+*.icns binary
+*.exe binary
+*.ttf binary
+*.woff binary
+*.woff2 binary

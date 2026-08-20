@@ -1,0 +1,29 @@
+{
+  "_comment": [
+    "Cor e sigla de cada tipo de arquivo. Origem única: a interface lê daqui",
+    "(fileicons.ts) e o gerador dos ícones do Explorer também",
+    "(scripts/make-fileicons.mjs). Duas cópias divergiriam com o tempo.",
+    "",
+    "'ink' só aparece quando a cor de fundo é escura demais para a tinta padrão.",
+    "A sigla tem no máximo dois caracteres: acima disso não cabe em 16px."
+  ],
+  "inkDark": "#17151a",
+  "inkLight": "#fcfcfa",
+  "types": {
+    "plain": { "color": "#8a858a", "glyph": "T", "ink": "#fcfcfa" },
+    "python": { "color": "#4fa3e3", "glyph": "PY" },
+    "javascript": { "color": "#f7df1e", "glyph": "JS" },
+    "jsx": { "color": "#f7df1e", "glyph": "JX" },
+    "typescript": { "color": "#3f9cf5", "glyph": "TS" },
+    "tsx": { "color": "#3f9cf5", "glyph": "TX" },
+    "html": { "color": "#fc9867", "glyph": "<>" },
+    "css": { "color": "#78dce8", "glyph": "CS" },
+    "json": { "color": "#ffd866", "glyph": "{}" },
+    "markdown": { "color": "#a9dc76", "glyph": "MD" },
+    "xml": { "color": "#e5825a", "glyph": "X" },
+    "yaml": { "color": "#ab9df2", "glyph": "Y" },
+    "csharp": { "color": "#a9dc76", "glyph": "C#" },
+    "shell": { "color": "#7fc96b", "glyph": ">_" },
+    "php": { "color": "#b0a6ee", "glyph": "PH" }
+  }
+}

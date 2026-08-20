@@ -1,0 +1,36 @@
+[package]
+name = "quickcode"
+version = "0.2.1"
+description = "Editor de texto leve com realce de sintaxe"
+authors = ["Áquila D. Amaral"]
+edition = "2021"
+rust-version = "1.77"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# ConPTY do Windows para o terminal embutido. Sem as features padrão, que
+# arrastam suporte a porta serial — inútil aqui.
+portable-pty = { version = "0.9", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+# Só para mandar arquivos à Lixeira em vez de apagá-los de vez. Esta versão já
+# vem na árvore de dependências do Tauri, então não custa uma cópia extra.
+windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_UI_Shell"] }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-single-instance = "2"
+
+# O objetivo do projeto é um executável pequeno e de abertura rápida.
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+incremental = false

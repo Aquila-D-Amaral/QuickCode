@@ -1,0 +1,29 @@
+<!--
+  A marca do QuickCode: um raio (Ϟ) seguido do cursor de prompt (_).
+
+  Este arquivo é a única origem do desenho. A interface o importa como texto
+  (`logo.svg?raw` em icons.ts) e o `tauri icon` o usa para gerar o ícone do
+  executável — então o que aparece na barra de título e o que aparece na área
+  de trabalho não podem divergir.
+
+  Sem width/height de propósito: quem usa define o tamanho.
+-->
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="qcGrad" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8fe9f5" />
+      <stop offset="1" stop-color="#b9a8ff" />
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="#19181a" />
+
+  <!-- Centraliza o glifo na moldura, com folga nas bordas. -->
+  <g transform="translate(32 32) scale(0.82) translate(-34.8 -31.95)">
+    <path
+      fill="url(#qcGrad)"
+      d="M37.4 5.2 19.6 30.4a1.6 1.6 0 0 0 1.3 2.5h8.2l-4.6 16.4a.9.9 0 0 0 1.6.8l18.2-25.6a1.6 1.6 0 0 0-1.3-2.6h-8.3l4.5-14.9a.9.9 0 0 0-1.6-.8Z"
+    />
+    <rect fill="url(#qcGrad)" x="26" y="53.5" width="24" height="5.2" rx="2.6" />
+  </g>
+</svg>

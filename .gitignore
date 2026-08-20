@@ -1,0 +1,13 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.log
+
+# Permissões e preferências desta máquina; launch.json fica versionado porque
+# serve para qualquer um que abra o projeto.
+.claude/settings.local.json
+
+# Cópia do instalador para anexar à release do GitHub. O binário não entra no
+# histórico: cada versão somaria outro para sempre, e o clone só engordaria.
+release/
